@@ -16,5 +16,13 @@ module.exports = {
   ],
   rules: {
     'prettier/prettier': 'warn'
-  }
+  },
+  overrides: [
+    {
+      files: ['**/*.test.{ts,tsx}', '**/*.spec.{ts,tsx}'],
+      rules: {
+        'next/no-html-link-for-pages': 'off'
+      }
+    }
+  ]
 };

@@ -2,6 +2,8 @@
 @tailwind components;
 @tailwind utilities;
 
+@import '../styles/theme.css';
+
 :root {
   color-scheme: light dark;
 }
@@ -12,12 +14,6 @@ html {
 
 body {
   @apply bg-white text-neutral-900 antialiased dark:bg-black dark:text-neutral-100;
-}
-
-/* Accessible focus outlines */
-:focus-visible {
-  outline: 2px dashed theme('colors.hc.primary');
-  outline-offset: 2px;
 }
 
 /* Visually hidden utility (screen reader only) */
@@ -31,22 +27,6 @@ body {
   clip: rect(0, 0, 0, 0);
   white-space: nowrap;
   border: 0;
-}
-
-/* Skip link */
-.skip-link {
-  position: absolute;
-  top: -40px;
-  left: 0;
-  background: #111;
-  color: #fff;
-  padding: 0.5rem 1rem;
-  z-index: 100;
-  transition: top 0.2s ease;
-}
-
-.skip-link:focus {
-  top: 0;
 }
 
 /* Respect prefers-reduced-motion */

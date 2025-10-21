@@ -1,36 +1,31 @@
 import './globals.css';
 import type { Metadata } from 'next';
+import AccessibleShell from '@/components/layout/AccessibleShell';
 
-export const metadata: Metadata = {
-  title: {
-    default: 'Next.js 14 A11y Tailwind Starter',
-    template: '%s | Next.js 14 A11y Tailwind Starter',
-  },
-  description: 'Accessible Next.js 14 starter with Tailwind CSS and Vercel config.',
-  applicationName: 'Next14 A11y Tailwind',
-  metadataBase: new URL('https://example.com'),
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const appName = process.env.NEXT_PUBLIC_APP_NAME || 'Accessible App';
+  return {
+    title: {
+      default: appName,
+      template: `%s | ${appName}`,
+    },
+    description: 'Accessible Next.js 14 starter with Tailwind CSS and Vercel config.',
+    applicationName: appName,
+    metadataBase: new URL('https://example.com'),
+  };
+}
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  const navItems = [
+    { href: '/', label: 'Home' },
+  ];
+
   return (
     <html lang="en">
-      <body>
-        <a href="#main-content" className="skip-link">
-          Skip to main content
-        </a>
-        <header role="banner" className="sr-only">
-          {/* Placeholder for future header */}
-        </header>
-        <main id="main-content" role="main" className="min-h-screen">
+      <body className="hc-theme">
+        <AccessibleShell brand={process.env.NEXT_PUBLIC_APP_NAME || 'Accessible App'} navItems={navItems}>
           {children}
-        </main>
-        <footer role="contentinfo" className="sr-only">
-          {/* Placeholder for future footer */}
-        </footer>
+        </AccessibleShell>
       </body>
     </html>
   );
