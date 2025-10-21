@@ -1,0 +1,54 @@
+:root {
+  /* High contrast theme CSS variables */
+  --hc-bg: #0a0a0a;
+  --hc-fg: #f5f5f5;
+  --hc-primary: #0061FF;
+  --hc-primary-fg: #ffffff;
+  --hc-secondary: #0E7C7B;
+  --hc-accent: #D97706;
+  --hc-danger: #B91C1C;
+  --hc-success: #15803D;
+  --hc-warning: #B45309;
+  --focus-color: var(--hc-primary);
+}
+
+html {
+  /* Minimum base font size ~18px for readability (older adults) */
+  font-size: 112.5%;
+}
+
+.hc-theme {
+  background-color: var(--hc-bg);
+  color: var(--hc-fg);
+}
+
+.hc-theme a {
+  color: var(--hc-primary);
+}
+
+/* Focus visible ring baseline; Tailwind variant overrides also applied */
+:focus-visible {
+  outline: 3px solid var(--focus-color);
+  outline-offset: 2px;
+}
+
+/* Touch target helper */
+.touch-target {
+  min-width: 48px;
+  min-height: 48px;
+}
+
+/* Skip link base styling (in addition to Tailwind utilities) */
+.skip-link {
+  position: absolute;
+  top: -40px;
+  left: 0;
+  background: #111;
+  color: #fff;
+  padding: 0.75rem 1rem;
+  z-index: 1000;
+  transition: top 0.2s ease;
+}
+.skip-link:focus {
+  top: 0;
+}
