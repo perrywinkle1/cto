@@ -1,0 +1,16 @@
+{
+  "version": 2,
+  "framework": "nextjs",
+  "buildCommand": "pnpm build",
+  "installCommand": "pnpm install",
+  "outputDirectory": "out",
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "devCommand": "pnpm dev",
+  "env": {
+    "NEXT_PUBLIC_APP_NAME": "Next14 A11y Tailwind Starter"
+  },
+  "github": {
+    "enabled": true
+  }
+}
